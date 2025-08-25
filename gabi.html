@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>oi voce vai namorar comigo?</title>
+  <style>
+    :root {
+      --bg1: #ffdee9;
+      --bg2: #b5fffc;
+      --card: #ffffff;
+      --text: #1f2937;
+      --yes: #22c55e;
+      --no: #ef4444;
+      --shadow: 0 20px 40px rgba(0,0,0,.12);
+      --radius: 24px;
+    }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0;
+      font-family: ui-rounded, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color: var(--text);
+      background: linear-gradient(135deg, var(--bg1), var(--bg2));
+      display: grid;
+      place-items: center;
+    }
+    .card {
+      width: min(680px, 92vw);
+      background: var(--card);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: clamp(20px, 4vw, 36px);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    h1 {
+      margin: 0 0 12px;
+      font-size: clamp(1.6rem, 3.8vw, 2.4rem);
+      line-height: 1.1;
+    }
+    p.lead {
+      margin: 0 0 24px;
+      font-size: clamp(1rem, 2.5vw, 1.125rem);
+      opacity: .85;
+    }
+    .buttons {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    button {
+      cursor: pointer;
+      border: 0;
+      border-radius: 999px;
+      padding: 14px 22px;
+      font-size: 1rem;
+      font-weight: 700;
+      transition: transform .08s ease, filter .2s ease, box-shadow .2s ease;
+      box-shadow: 0 8px 18px rgba(0,0,0,.08);
+    }
+    button:active { transform: translateY(1px) scale(.98); }
+    .yes {
+      background: var(--yes);
+      color: white;
+    }
+    .no {
+      background: var(--no);
+      color: white;
+    }
+    .hearts {
+      position: absolute; inset: 0; pointer-events: none; overflow: hidden;
+    }
+    .heart { position: absolute; opacity: 0; animation: pop 1.2s ease forwards; }
+    @keyframes pop {
+      0% { transform: translateY(0) scale(.6) rotate(0); opacity: 0; }
+      10% { opacity: .9; }
+      100% { transform: translateY(-140%) scale(1.1) rotate(12deg); opacity: 0; }
+    }
+    .screen {
+      display: grid; place-items: center; min-height: 70vh;
+      text-align: center;
+    }
+    .screen h2 { font-size: clamp(1.8rem, 4vw, 2.6rem); margin: 0 0 12px; }
+    .screen p { font-size: clamp(1rem, 2.5vw, 1.2rem); max-width: 62ch; margin: 0 auto 18px; }
+  </style>
+</head>
+<body>
+  <main id="app" class="card">
+    <div class="hearts" id="hearts"></div>
+    <h1>oi voce vai namorar comigo</h1>
+    <p class="lead">pensa certinho ok nao aceita sem ter certeza que quer eu aqui </p>
+    <div class="buttons">
+      <button class="no" id="noBtn">nao</button>
+      <button class="yes" id="yesBtn">sim bebe</button>
+    </div>
+  </main>
+
+  <script>
+    // === Personalize aqui o texto que aparecerá após clicar em "Sim" ===
+    const mensagemAposSim = `
+      se voce chegou aqui significa que voce aceitou, entao meio que a gente ta namoranfo ne KKKKK, eu prometo cuidar de voce com todo o meu coraçao tabom?
+      voce pode falar qualquer coisa que quiser comigo eu sempre vou estar do seu lado e te apoiar em todas as suas decisoes porque eu quero ter um relacionamento onde voce nao tenha medo de ser voce mesma e confie em mim, eu quero passar uma imagem confiavel pra voce conseguir se sentir confortavel do meu lado sabe
+      agora me da um beijo bem babado 🤤🤤
+    `;
+
+    // === NADA acontece ao clicar em "Não" (tela permanece) ===
+    document.getElementById('noBtn').addEventListener('click', () => {
+      // Opcional: um leve efeito de vibração pra brincar
+      const card = document.querySelector('.card');
+      card.animate([
+        { transform: 'translateX(0)' },
+        { transform: 'translateX(-6px)' },
+        { transform: 'translateX(6px)' },
+        { transform: 'translateX(0)' }
+      ], { duration: 180, iterations: 1 });
+    });
+
+    // === Ao clicar em "Sim", troca para a outra "tela" com seu texto ===
+    document.getElementById('yesBtn').addEventListener('click', () => {
+      const app = document.getElementById('app');
+      app.innerHTML = `
+        <section class="screen">
+          <div>
+            <h2>euteamo</h2>
+            <p>${escapeHtml(mensagemAposSim).replace(/\n/g, '<br>')}</p>
+            <button class="yes" onclick="voltar()">Voltar</button>
+          </div>
+        </section>
+      `;
+      soltarCoraçoes();
+    });
+
+    // Voltar opcional (caso queira testar)
+    function voltar() { location.reload(); }
+
+    // Efeito de coraçõezinhos subindo
+    function soltarCoraçoes() {
+      const hearts = document.getElementById('hearts');
+      for (let i = 0; i < 14; i++) {
+        const span = document.createElement('span');
+        span.className = 'heart';
+        span.textContent = '💖';
+        span.style.left = Math.random()*90 + 5 + '%';
+        span.style.bottom = '0';
+        span.style.fontSize = (18 + Math.random()*22) + 'px';
+        span.style.animationDelay = (i * 0.05) + 's';
+        hearts.appendChild(span);
+        setTimeout(() => span.remove(), 1400);
+      }
+    }
+
+    // Evita injeção quando personalizar a mensagem
+    function escapeHtml(str) {
+      return String(str)
+        .replaceAll('&', '&amp;')
+        .replaceAll('<', '&lt;')
+        .replaceAll('>', '&gt;')
+        .replaceAll('"', '&quot;')
+        .replaceAll("'", '&#039;');
+    }
+  </script>
+</body>
+</html>
